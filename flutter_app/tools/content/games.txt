@@ -1,0 +1,159 @@
+# type | text_en | text_sw | options (optional): "en/sw ; en/sw ; ..."
+# types: would_you_rather, truth, dare, who_knows, guess_my_answer, romantic_question
+would_you_rather | Would you rather... | Ungependelea... | Travel the world for a year/Kusafiri dunia nzima kwa mwaka ; Live in your dream home forever/Kuishi kwenye nyumba ya ndoto milele
+would_you_rather | Would you rather... | Ungependelea... | Have a cosy night in/Usiku wa kukaa nyumbani kwa starehe ; Have a night out dancing/Usiku wa kutoka kucheza dansi
+would_you_rather | Would you rather... | Ungependelea... | Always know what your partner is thinking/Kujua kila mara mwenzako anachofikiri ; Always know what they will say next/Kujua kila mara atakachosema
+would_you_rather | Would you rather... | Ungependelea... | Relive your first date/Kurudia miadi yenu ya kwanza ; Skip ahead to your 50th anniversary/Kuruka hadi maadhimisho ya miaka 50
+would_you_rather | Would you rather... | Ungependelea... | Cook every meal together/Kupika kila mlo pamoja ; Eat out every day/Kula nje kila siku
+would_you_rather | Would you rather... | Ungependelea... | Receive a handwritten love letter/Kupokea barua ya mapenzi ya mkono ; Receive a surprise gift/Kupokea zawadi ya mshangao
+would_you_rather | Would you rather... | Ungependelea... | Go on a beach holiday/Likizo ufukweni ; Go on a mountain adventure/Matukio ya mlimani
+would_you_rather | Would you rather... | Ungependelea... | Have breakfast in bed every Sunday/Kifungua kinywa kitandani kila Jumapili ; Have a dinner date every Friday/Chakula cha jioni kila Ijumaa
+would_you_rather | Would you rather... | Ungependelea... | Be a great singer/Kuwa mwimbaji bora ; Be a great dancer/Kuwa mchezaji dansi bora
+would_you_rather | Would you rather... | Ungependelea... | Have a big wedding/Kuwa na harusi kubwa ; Have a small private ceremony/Kuwa na sherehe ndogo ya faragha
+would_you_rather | Would you rather... | Ungependelea... | Spend a quiet weekend at home/Wikendi tulivu nyumbani ; Spend a spontaneous weekend away/Wikendi ya ghafla mbali
+would_you_rather | Would you rather... | Ungependelea... | Always be early/Kuwahi kila mara ; Always be fashionably late/Kuchelewa kwa mtindo kila mara
+would_you_rather | Would you rather... | Ungependelea... | Live in a busy city/Kuishi mji wenye shughuli ; Live in a peaceful village/Kuishi kijiji chenye amani
+would_you_rather | Would you rather... | Ungependelea... | Have a movie night every week/Usiku wa filamu kila wiki ; Have a game night every week/Usiku wa michezo kila wiki
+would_you_rather | Would you rather... | Ungependelea... | Only text each other for a week/Kutumiana ujumbe tu kwa wiki ; Only speak in rhymes for a day/Kuongea kwa mashairi siku nzima
+would_you_rather | Would you rather... | Ungependelea... | Plan every detail of a trip/Kupanga kila undani wa safari ; Go with no plan at all/Kwenda bila mpango wowote
+would_you_rather | Would you rather... | Ungependelea... | Get a surprise party/Kufanyiwa sherehe ya mshangao ; Plan your own party/Kupanga sherehe yako mwenyewe
+would_you_rather | Would you rather... | Ungependelea... | Cuddle on the sofa all day/Kubembelezana sofani siku nzima ; Go on an outdoor adventure all day/Matukio ya nje siku nzima
+would_you_rather | Would you rather... | Ungependelea... | Have more time together/Kuwa na muda zaidi pamoja ; Have more money together/Kuwa na pesa zaidi pamoja
+would_you_rather | Would you rather... | Ungependelea... | Never argue again but never debate/Kutobishana tena lakini bila mijadala ; Argue sometimes but always make up sweetly/Kubishana mara moja moja lakini kusameheana kwa utamu
+would_you_rather | Would you rather... | Ungependelea... | Learn a new language together/Kujifunza lugha mpya pamoja ; Learn a new instrument together/Kujifunza ala mpya pamoja
+would_you_rather | Would you rather... | Ungependelea... | Have a pet dog/Kuwa na mbwa ; Have a pet cat/Kuwa na paka
+would_you_rather | Would you rather... | Ungependelea... | Be famous together/Kuwa maarufu pamoja ; Be unknown but deeply happy/Kutojulikana lakini kuwa na furaha tele
+would_you_rather | Would you rather... | Ungependelea... | Always have warm weather/Kuwa na hali ya joto daima ; Always have cool, rainy weather/Kuwa na hali ya baridi na mvua daima
+would_you_rather | Would you rather... | Ungependelea... | Celebrate every small win/Kusherehekea kila ushindi mdogo ; Save the celebrations for big moments/Kuhifadhi sherehe kwa matukio makubwa
+would_you_rather | Would you rather... | Ungependelea... | Have a daily five-minute call/Kupigiana simu ya dakika tano kila siku ; Have a long weekly date/Kuwa na miadi ndefu kila wiki
+would_you_rather | Would you rather... | Ungependelea... | Take a road trip/Kusafiri kwa barabara ; Take a train journey/Kusafiri kwa treni
+would_you_rather | Would you rather... | Ungependelea... | Give the best gift/Kutoa zawadi bora ; Receive the best gift/Kupokea zawadi bora
+would_you_rather | Would you rather... | Ungependelea... | Have a garden together/Kuwa na bustani pamoja ; Have a library together/Kuwa na maktaba pamoja
+would_you_rather | Would you rather... | Ungependelea... | Wake up early together/Kuamka mapema pamoja ; Stay up late together/Kukesha pamoja
+truth | Truth: What was your first impression of me? | Ukweli: Mionekano yako ya kwanza kunihusu ilikuwa ipi? |
+truth | Truth: What is something small I do that makes you smile? | Ukweli: Ni jambo gani dogo ninalofanya linalokufanya utabasamu? |
+truth | Truth: What is your favourite memory of us? | Ukweli: Kumbukumbu yako unayoipenda zaidi kuhusu sisi ni ipi? |
+truth | Truth: What is one thing you wish we did more often? | Ukweli: Ni jambo gani ungependa tulifanye mara nyingi zaidi? |
+truth | Truth: When did you first realise you cared about me? | Ukweli: Ulitambua lini kwa mara ya kwanza kuwa unanijali? |
+truth | Truth: What is a habit of mine you secretly find cute? | Ukweli: Ni tabia gani yangu unayoiona tamu kwa siri? |
+truth | Truth: What is something you are afraid to tell me? | Ukweli: Ni kitu gani unaogopa kuniambia? |
+truth | Truth: What is the most romantic thing you've ever done? | Ukweli: Jambo la kimapenzi zaidi ulilowahi kufanya ni lipi? |
+truth | Truth: What is your biggest dream for us? | Ukweli: Ndoto yako kubwa kwa ajili yetu ni ipi? |
+truth | Truth: What do you think is my best quality? | Ukweli: Unafikiri sifa yangu bora ni ipi? |
+truth | Truth: What is one thing you would change about our routine? | Ukweli: Ni jambo gani ungebadilisha kwenye ratiba yetu? |
+truth | Truth: What song reminds you of me? | Ukweli: Ni wimbo gani unaokukumbusha mimi? |
+truth | Truth: What is something you're proud of me for? | Ukweli: Ni jambo gani unajivunia kunihusu? |
+truth | Truth: What was your most embarrassing moment? | Ukweli: Wakati wako wa aibu zaidi ulikuwa upi? |
+truth | Truth: What is one thing you've always wanted to try together? | Ukweli: Ni kitu gani umetamani sana kujaribu pamoja nami? |
+truth | Truth: What makes you feel most loved? | Ukweli: Nini kinakufanya ujisikie kupendwa zaidi? |
+truth | Truth: Which of my friends or family members do you enjoy most? | Ukweli: Ni rafiki au ndugu yangu gani unayefurahia zaidi? |
+truth | Truth: What do you miss most when we are apart? | Ukweli: Unakumisi nini zaidi tukiwa mbali? |
+truth | Truth: What is your guilty pleasure? | Ukweli: Starehe yako ya siri ni ipi? |
+truth | Truth: If you could relive one day with me, which would it be? | Ukweli: Kama ungerudia siku moja nami, ingekuwa ipi? |
+truth | Truth: What is one thing I do that you'd like to learn from? | Ukweli: Ni jambo gani ninalofanya ambalo ungependa kujifunza kutoka kwangu? |
+truth | Truth: What was your biggest fear before we met? | Ukweli: Hofu yako kubwa kabla hatujakutana ilikuwa ipi? |
+truth | Truth: What do you think we'll laugh about in 20 years? | Ukweli: Unafikiri tutacheka nini baada ya miaka 20? |
+truth | Truth: What is one compliment you've been wanting to give me? | Ukweli: Ni pongezi gani umekuwa ukitaka kunipa? |
+truth | Truth: What is something you'd like to forgive yourself for? | Ukweli: Ni jambo gani ungependa kujisamehe? |
+dare | Dare: Give your partner a 30-second shoulder massage. | Jasiri: Mpe mwenzako masaji ya mabega ya sekunde 30. |
+dare | Dare: Say three things you love about your partner in a silly voice. | Jasiri: Sema mambo matatu unayompenda mwenzako kwa sauti ya kuchekesha. |
+dare | Dare: Dance for 30 seconds without music. | Jasiri: Cheza kwa sekunde 30 bila muziki. |
+dare | Dare: Write a two-line poem about your partner right now. | Jasiri: Andika shairi la mistari miwili kuhusu mwenzako sasa hivi. |
+dare | Dare: Do your best impression of your partner. | Jasiri: Mwigize mwenzako kwa uwezo wako wote. |
+dare | Dare: Hold hands and look into each other's eyes for one minute. | Jasiri: Shikaneni mikono na mtazamane machoni kwa dakika moja. |
+dare | Dare: Sing a line of your favourite love song. | Jasiri: Imba mstari wa wimbo wako wa mapenzi unaoupenda. |
+dare | Dare: Send your partner a sweet message as if you've just met them. | Jasiri: Mtumie mwenzako ujumbe mtamu kana kwamba mmekutana sasa hivi. |
+dare | Dare: Make your partner laugh within 30 seconds. | Jasiri: Mchekeshe mwenzako ndani ya sekunde 30. |
+dare | Dare: Give your partner a genuine compliment about their appearance. | Jasiri: Mpe mwenzako pongezi ya dhati kuhusu muonekano wake. |
+dare | Dare: Draw a quick portrait of your partner. | Jasiri: Mchore mwenzako picha ya haraka. |
+dare | Dare: Hug your partner for 20 seconds. | Jasiri: Mkumbatie mwenzako kwa sekunde 20. |
+dare | Dare: Tell a joke and make your partner guess the punchline. | Jasiri: Sema kichekesho na umwache mwenzako akisie mwisho wake. |
+dare | Dare: Walk like a model across the room. | Jasiri: Tembea kama mwanamitindo kuvuka chumba. |
+dare | Dare: Share a childhood photo or story you've never shared. | Jasiri: Shirikisha picha au hadithi ya utotoni ambayo hujawahi kushirikisha. |
+dare | Dare: Speak in a different accent until your next turn. | Jasiri: Ongea kwa lafudhi tofauti hadi zamu yako ijayo. |
+dare | Dare: Name 10 things you love about your partner in 60 seconds. | Jasiri: Taja mambo 10 unayompenda mwenzako ndani ya sekunde 60. |
+dare | Dare: Make a heart shape using your bodies or objects and take a photo. | Jasiri: Tengeneza umbo la moyo kwa miili yenu au vitu na mpige picha. |
+dare | Dare: Serenade your partner with a made-up song. | Jasiri: Mwimbie mwenzako wimbo uliotunga papo hapo. |
+dare | Dare: Plan the next date in one minute. | Jasiri: Panga miadi ijayo ndani ya dakika moja. |
+dare | Dare: Give your partner a forehead kiss. | Jasiri: Mbusu mwenzako kwenye paji la uso. |
+dare | Dare: Do 10 jumping jacks together. | Jasiri: Fanyeni miruko 10 ya mazoezi pamoja. |
+dare | Dare: Whisper something sweet in your partner's ear. | Jasiri: Mnong'oneze mwenzako jambo tamu sikioni. |
+dare | Dare: Tell your partner your favourite thing about their family. | Jasiri: Mwambie mwenzako jambo unalopenda zaidi kuhusu familia yake. |
+dare | Dare: Do a quick stretching session together. | Jasiri: Fanyeni mazoezi mafupi ya kujinyoosha pamoja. |
+who_knows | What is my favourite way to relax? | Njia ninayopenda zaidi ya kupumzika ni ipi? | Reading/Kusoma ; Watching a movie/Kutazama filamu ; Walking outside/Kutembea nje ; Sleeping/Kulala
+who_knows | What is my favourite type of meal? | Aina ya chakula ninayopenda zaidi ni ipi? | Rice dishes/Vyakula vya wali ; Ugali and stews/Ugali na mchuzi ; Grilled foods/Vyakula vya kuchoma ; Snacks and street food/Vitafunio na chakula cha mitaani
+who_knows | What would be my ideal weekend? | Wikendi yangu bora ingekuwa ipi? | Adventure outdoors/Matukio nje ; Staying in at home/Kukaa nyumbani ; Time with friends/Muda na marafiki ; Time with family/Muda na familia
+who_knows | What do I value most in a relationship? | Ninachothamini zaidi kwenye uhusiano ni kipi? | Honesty/Uaminifu ; Humour/Ucheshi ; Support/Msaada ; Quality time/Muda wa pamoja
+who_knows | What is my biggest stress right now? | Msongo wangu mkubwa kwa sasa ni upi? | Work or studies/Kazi au masomo ; Money/Pesa ; Family/Familia ; Health/Afya
+who_knows | What makes me feel most loved? | Nini kinanifanya nijisikie kupendwa zaidi? | Kind words/Maneno mazuri ; Hugs/Kumbatio ; Gifts/Zawadi ; Help with tasks/Msaada wa kazi
+who_knows | What is my favourite season or weather? | Msimu au hali ya hewa ninayopenda ni ipi? | Hot and sunny/Joto na jua ; Cool and rainy/Baridi na mvua ; Mild and breezy/Wastani na upepo ; Cold and cosy/Baridi na starehe
+who_knows | How do I prefer to celebrate my birthday? | Napenda kusherehekea siku yangu ya kuzaliwa vipi? | Big party/Sherehe kubwa ; Dinner with a few people/Chakula na watu wachache ; Quiet day with my partner/Siku tulivu na mwenzangu ; Trip away/Safari
+who_knows | What is my dream holiday? | Likizo yangu ya ndoto ni ipi? | Beach island/Kisiwa cha ufukweni ; Safari/Safari ya wanyama ; Big city/Mji mkubwa ; Mountains/Milimani
+who_knows | What kind of music do I love most? | Aina ya muziki ninayopenda zaidi ni ipi? | Bongo Flava or Afrobeats/Bongo Flava au Afrobeats ; Gospel or soul/Injili au soul ; Pop or R&B/Pop au R&B ; Taarab or traditional/Taarab au asili
+who_knows | When do I feel most energetic? | Ni wakati gani ninakuwa na nguvu zaidi? | Early morning/Asubuhi mapema ; Afternoon/Mchana ; Evening/Jioni ; Late at night/Usiku wa manane
+who_knows | What is my love language? | Lugha yangu ya upendo ni ipi? | Words of affirmation/Maneno ya kutia moyo ; Quality time/Muda wa pamoja ; Gifts/Zawadi ; Touch/Mguso
+who_knows | What would I do with a surprise day off? | Ningefanya nini nikipata siku ya mapumziko ya ghafla? | Sleep in/Kulala sana ; Go out with you/Kutoka nawe ; Do a hobby/Kufanya hobi ; Visit family/Kutembelea familia
+who_knows | What is my biggest fear? | Hofu yangu kubwa ni ipi? | Failure/Kushindwa ; Losing loved ones/Kupoteza wapendwa ; Heights or animals/Urefu au wanyama ; Being alone/Kuwa peke yangu
+who_knows | What is my comfort food? | Chakula changu cha faraja ni kipi? | Chips or fries/Chipsi ; Chai and mandazi/Chai na mandazi ; Pilau/Pilau ; Ice cream/Aiskrimu
+who_knows | What do I do first when I wake up? | Ninafanya nini kwanza ninapoamka? | Check my phone/Kuangalia simu ; Pray or meditate/Kuomba au kutafakari ; Drink water or tea/Kunywa maji au chai ; Stretch/Kujinyoosha
+who_knows | What is my favourite way to spend money? | Njia ninayopenda ya kutumia pesa ni ipi? | Food and treats/Chakula na vitafunio ; Clothes/Nguo ; Experiences and travel/Matukio na safari ; Saving it/Kuiweka akiba
+who_knows | What annoys me the most? | Nini kinanikera zaidi? | Lateness/Kuchelewa ; Mess/Fujo ; Loud noise/Kelele ; Being ignored/Kupuuzwa
+who_knows | What is my ideal date night? | Miadi yangu bora ni ipi? | Dinner out/Chakula nje ; Movie at home/Filamu nyumbani ; Walk on the beach/Matembezi ufukweni ; Dancing/Kucheza dansi
+who_knows | What is my favourite colour family? | Familia ya rangi ninayopenda ni ipi? | Warm: red, orange/Joto: nyekundu, chungwa ; Cool: blue, green/Baridi: bluu, kijani ; Neutral: black, white, grey/Kawaida: nyeusi, nyeupe, kijivu ; Bright: pink, yellow/Angavu: waridi, njano
+who_knows | What do I want more of in life? | Ninataka nini zaidi maishani? | Adventure/Matukio ; Calm/Utulivu ; Success/Mafanikio ; Time with loved ones/Muda na wapendwa
+who_knows | What is my go-to way to handle a bad day? | Njia ninayotumia siku mbaya ni ipi? | Talk it out/Kuzungumza ; Be alone/Kuwa peke yangu ; Eat something nice/Kula kitu kitamu ; Exercise/Kufanya mazoezi
+who_knows | What am I most proud of? | Ninachojivunia zaidi ni nini? | My career or studies/Kazi au masomo yangu ; My family/Familia yangu ; Our relationship/Uhusiano wetu ; Personal growth/Ukuaji wangu
+who_knows | What kind of gift do I love most? | Aina ya zawadi ninayopenda zaidi ni ipi? | Handmade/Ya kutengeneza kwa mkono ; Practical/Ya matumizi ; Experiences/Matukio ; Sentimental/Ya kumbukumbu
+who_knows | What is my favourite time of day? | Wakati ninaoupenda zaidi wa siku ni upi? | Sunrise/Macheo ; Midday/Adhuhuri ; Sunset/Machweo ; Night/Usiku
+guess_my_answer | Think of your favourite food. Can your partner guess it? | Fikiria chakula unachopenda zaidi. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of a place you'd love to visit. Can your partner guess it? | Fikiria mahali ungependa kutembelea. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of your favourite song of all time. Can your partner guess it? | Fikiria wimbo unaoupenda zaidi wakati wote. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of a childhood nickname you had. Can your partner guess it? | Fikiria jina la utani ulilokuwa nalo utotoni. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of your dream job as a child. Can your partner guess it? | Fikiria kazi ya ndoto ulipokuwa mtoto. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of your favourite movie. Can your partner guess it? | Fikiria filamu unayoipenda zaidi. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of something you are grateful for today. Can your partner guess it? | Fikiria jambo unalolishukuru leo. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of the first thing you noticed about your partner. Can they guess it? | Fikiria jambo la kwanza ulilomwona mwenzako. Anaweza kukisia? |
+guess_my_answer | Think of your favourite season. Can your partner guess it? | Fikiria msimu unaoupenda zaidi. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of a skill you wish you had. Can your partner guess it? | Fikiria ujuzi unaotamani kuwa nao. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of your favourite thing to do together. Can your partner guess it? | Fikiria kitu unachopenda kufanya pamoja. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of a word that describes how you feel today. Can your partner guess it? | Fikiria neno linaloeleza unavyojisikia leo. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of your favourite drink. Can your partner guess it? | Fikiria kinywaji unachopenda zaidi. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of a movie character you relate to. Can your partner guess it? | Fikiria mhusika wa filamu unayejiona ndani yake. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of a gift you would love to receive. Can your partner guess it? | Fikiria zawadi ungependa kupokea. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of the best compliment you ever received. Can your partner guess it? | Fikiria pongezi bora uliyowahi kupokea. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of your favourite smell. Can your partner guess it? | Fikiria harufu unayoipenda zaidi. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of a place where you feel completely relaxed. Can your partner guess it? | Fikiria mahali unapojisikia kutulia kabisa. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of a small thing that makes you very happy. Can your partner guess it? | Fikiria jambo dogo linalokufurahisha sana. Mwenzako anaweza kukisia? |
+guess_my_answer | Think of something you want to learn this year. Can your partner guess it? | Fikiria kitu unachotaka kujifunza mwaka huu. Mwenzako anaweza kukisia? |
+romantic_question | What is one thing I do that makes you feel cherished? | Ni jambo gani ninalofanya linalokufanya ujisikie kuthaminiwa? |
+romantic_question | What is your favourite memory of us this year? | Kumbukumbu yako unayoipenda kuhusu sisi mwaka huu ni ipi? |
+romantic_question | Where would you take me for our dream date? | Ungenipeleka wapi kwenye miadi yetu ya ndoto? |
+romantic_question | What do you hope we never stop doing? | Unatumaini tusiache kufanya nini? |
+romantic_question | What is one way I can support you better? | Ni njia gani ninaweza kukusaidia vizuri zaidi? |
+romantic_question | What are you most excited about for our future? | Unafurahia nini zaidi kuhusu wakati wetu ujao? |
+romantic_question | When do you feel closest to me? | Unajisikia karibu nami zaidi lini? |
+romantic_question | What is a quality in me that you admire? | Ni sifa gani yangu unayoivutiwa nayo? |
+romantic_question | What is a moment when you were really proud of us? | Ni wakati gani ulijivunia sisi kweli? |
+romantic_question | What do you love about how we handle hard days? | Unapenda nini kuhusu jinsi tunavyoshughulikia siku ngumu? |
+romantic_question | What is a tradition you'd like us to start? | Ni mila gani ungependa tuanzishe? |
+romantic_question | What does a perfect ordinary day with me look like? | Siku ya kawaida kamili nami ingekuwaje? |
+romantic_question | What is one thing you'd like to thank me for? | Ni jambo gani ungependa kunishukuru kwalo? |
+romantic_question | What made you fall for me? | Nini kilikufanya unipende? |
+romantic_question | If we wrote a book about us, what would the title be? | Kama tungeandika kitabu kuhusu sisi, kichwa kingekuwa nini? |
+romantic_question | What is one small ritual you love in our daily life? | Ni desturi gani ndogo unayoipenda katika maisha yetu ya kila siku? |
+romantic_question | What is one promise you'd like us to make to each other? | Ni ahadi gani ungependa tuahidiane? |
+romantic_question | What is something new you'd like to learn about me? | Ni kitu gani kipya ungependa kujifunza kunihusu? |
+romantic_question | How do you want to feel when we are together? | Unataka kujisikiaje tukiwa pamoja? |
+romantic_question | What is your favourite thing about our home or space? | Unapenda nini zaidi kuhusu nyumba au eneo letu? |
+romantic_question | What is one dream you'd love us to chase together? | Ni ndoto gani ungependa tuifuate pamoja? |
+romantic_question | What was the most meaningful thing I ever said to you? | Jambo lenye maana zaidi nililowahi kukwambia ni lipi? |
+romantic_question | What is one thing about me that always makes you smile? | Ni jambo gani kunihusu linalokufanya utabasamu kila mara? |
+romantic_question | What do you think makes our love unique? | Unafikiri nini kinafanya mapenzi yetu kuwa ya kipekee? |
+romantic_question | How can we make our weekends more special? | Tunawezaje kufanya wikendi zetu ziwe za kipekee zaidi? |
+romantic_question | What is a challenge you're glad we faced together? | Ni changamoto gani unafurahi tulikabiliana nayo pamoja? |
+romantic_question | What is a place that feels like 'ours'? | Ni mahali gani panapojisikia kuwa 'petu'? |
+romantic_question | What would you like us to celebrate more? | Ungependa tusherehekee nini zaidi? |
+romantic_question | What is one thing you've learned from me? | Ni jambo gani umejifunza kutoka kwangu? |
+romantic_question | How do you want us to grow in the next year? | Unataka tukue vipi katika mwaka ujao? |
+romantic_question | What is your favourite way I show love? | Njia unayoipenda zaidi ninayoonyesha mapenzi ni ipi? |
+romantic_question | What is something you'd love to do together on a rainy day? | Ni kitu gani ungependa kufanya pamoja siku ya mvua? |

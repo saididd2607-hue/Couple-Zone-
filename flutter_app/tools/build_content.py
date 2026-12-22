@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Builds the activity/game seed from tools/content/*.txt.
+
+Outputs
+  supabase/seed/01_categories_activities.sql   (idempotent upsert)
+  supabase/seed/02_games.sql                   (idempotent upsert)
+  assets/data/content.json                     (offline fallback bundled into the app)
+
+IDs are deterministic (uuid5 of the slug) so the offline bundle and the database agree.
+Run:  python3 tools/build_content.py
+"""
+import json, pathlib, uuid, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "tools" / "content"
+NS = uuid.UUID("6f1c2a0e-4b7d-4c1e-9a53-c0ffee2026aa")
+
+CATEGORIES = [
+    # slug, file, en, sw, icon, color
+    ("romance", "romance", "Romance", "Mapenzi", "favorite", "#B03A5B"),
+    ("communication", "communication", "Communication", "Mawasiliano", "forum", "#3F7C85"),
+    ("deep_conversations", "deep_conversations", "Deep Conversations", "Mazungumzo ya Kina", "psychology", "#5B4B8A"),
+    ("fun_games", "fun_games", "Fun Games", "Michezo ya Kufurahisha", "sports_esports", "#D1802F"),
+    ("couple_challenges", "couple_challenges", "Couple Challenges", "Changamoto za Wapenzi", "emoji_events", "#B9553A"),
+    ("love_appreciation", "love_appreciation", "Love and Appreciation", "Mapenzi na Shukrani", "volunteer_activism", "#BA4A76"),
+    ("memories", "memories", "Memories", "Kumbukumbu", "photo_album", "#8C6D46"),
+    ("future_planning", "future_planning", "Future Planning", "Kupanga Wakati Ujao", "explore", "#2F6F5E"),
+    ("date_night", "date_night", "Date Night", "Miadi ya Usiku", "restaurant", "#7B2D4E"),
+    ("relationship_growth", "relationship_growth", "Relationship Growth", "Ukuaji wa Uhusiano", "spa", "#53803F"),
+    ("intimacy_education", "intimacy_education", "Intimacy Education", "Elimu ya Ukaribu", "school", "#6D3B6B"),
+]
+GAME_TYPES = {"would_you_rather", "truth", "dare", "who_knows", "guess_my_answer", "romantic_question"}
+
+
+def q(s):
+    return "'" + s.replace("'", "''") + "'"
+
+
+def uid(kind, slug):
+    return str(uuid.uuid5(NS, f"{kind}:{slug}"))
+
+
+def load_activities():
+    cats, acts = [], []
+    for order, (slug, fname, en, sw, icon, color) in enumerate(CATEGORIES):
+        cid = uid("cat", slug)
+        cats.append(dict(id=cid, slug=slug, name_en=en, name_sw=sw, icon=icon, color=color,
+                         sort_order=order, is_active=True, image_path=None))
+        n = 0
+        for ln, line in enumerate((SRC / f"{fname}.txt").read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = [p.strip() for p in line.split(" | ")]
+            if len(parts) != 8:
+                sys.exit(f"{fname}.txt:{ln}: expected 8 fields, got {len(parts)}")
+            te, ts, de, ds, ie, is_, mins, diff = parts
+            for label, v in (("title_en", te), ("title_sw", ts), ("desc_en", de), ("desc_sw", ds),
+                             ("instr_en", ie), ("instr_sw", is_)):
+                if not v:
+                    sys.exit(f"{fname}.txt:{ln}: empty {label}")
+            n += 1
+            aslug = f"{slug}-{n:02d}"
+            acts.append(dict(id=uid("act", aslug), slug=aslug, category_id=cid,
+                             title_en=te, title_sw=ts, description_en=de, description_sw=ds,
+                             instructions_en=ie, instructions_sw=is_, duration_minutes=int(mins),
+                             difficulty=int(diff), image_path=None, is_active=True))
+    return cats, acts
+
+
+def load_games():
+    games, counters = [], {}
+    for ln, line in enumerate((SRC / "games.txt").read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split(" | ")]
+        if len(parts) not in (3, 4):
+            sys.exit(f"games.txt:{ln}: bad field count {len(parts)}")
+        gtype, te, ts = parts[:3]
+        if gtype not in GAME_TYPES:
+            sys.exit(f"games.txt:{ln}: unknown type {gtype}")
+        opts = None
+        if len(parts) == 4 and parts[3]:
+            opts = []
+            for o in parts[3].split(" ; "):
+                en, sw = o.rsplit("/", 1)
+                opts.append({"en": en.strip(), "sw": sw.strip()})
+        if gtype in ("would_you_rather", "who_knows") and not opts:
+            sys.exit(f"games.txt:{ln}: {gtype} needs options")
+        counters[gtype] = counters.get(gtype, 0) + 1
+        slug = f"{gtype}-{counters[gtype]:02d}"
+        games.append(dict(id=uid("game", slug), slug=slug, game_type=gtype, text_en=te, text_sw=ts,
+                          options=opts, is_active=True))
+    return games
+
+
+def main():
+    cats, acts = load_activities()
+    games = load_games()
+    assert len(acts) >= 300, f"only {len(acts)} activities"
+    assert len({a['slug'] for a in acts}) == len(acts)
+
+    out = ROOT / "supabase" / "seed"
+    out.mkdir(parents=True, exist_ok=True)
+
+    sql = ["-- GENERATED by tools/build_content.py - do not edit by hand.",
+           "-- Idempotent: safe to run repeatedly (updates by slug).", "begin;"]
+    for c in cats:
+        sql.append(
+            "insert into public.categories (id, slug, name_en, name_sw, icon, color, sort_order) values "
+            f"({q(c['id'])}, {q(c['slug'])}, {q(c['name_en'])}, {q(c['name_sw'])}, {q(c['icon'])}, {q(c['color'])}, {c['sort_order']}) "
+            "on conflict (slug) do update set name_en = excluded.name_en, name_sw = excluded.name_sw, "
+            "icon = excluded.icon, color = excluded.color, sort_order = excluded.sort_order;")
+    for a in acts:
+        sql.append(
+            "insert into public.activities (id, slug, category_id, title_en, title_sw, description_en, description_sw, "
+            "instructions_en, instructions_sw, duration_minutes, difficulty) values "
+            f"({q(a['id'])}, {q(a['slug'])}, {q(a['category_id'])}, {q(a['title_en'])}, {q(a['title_sw'])}, "
+            f"{q(a['description_en'])}, {q(a['description_sw'])}, {q(a['instructions_en'])}, {q(a['instructions_sw'])}, "
+            f"{a['duration_minutes']}, {a['difficulty']}) "
+            "on conflict (slug) do update set category_id = excluded.category_id, title_en = excluded.title_en, "
+            "title_sw = excluded.title_sw, description_en = excluded.description_en, description_sw = excluded.description_sw, "
+            "instructions_en = excluded.instructions_en, instructions_sw = excluded.instructions_sw, "
+            "duration_minutes = excluded.duration_minutes, difficulty = excluded.difficulty;")
+    sql.append("commit;")
+    (out / "01_categories_activities.sql").write_text("\n".join(sql) + "\n", encoding="utf-8")
+
+    gsql = ["-- GENERATED by tools/build_content.py - do not edit by hand.", "begin;"]
+    for g in games:
+        opts = q(json.dumps(g["options"], ensure_ascii=False)) + "::jsonb" if g["options"] else "null"
+        gsql.append(
+            "insert into public.games (id, slug, game_type, text_en, text_sw, options) values "
+            f"({q(g['id'])}, {q(g['slug'])}, {q(g['game_type'])}, {q(g['text_en'])}, {q(g['text_sw'])}, {opts}) "
+            "on conflict (slug) do update set text_en = excluded.text_en, text_sw = excluded.text_sw, "
+            "options = excluded.options, game_type = excluded.game_type;")
+    gsql.append("commit;")
+    (out / "02_games.sql").write_text("\n".join(gsql) + "\n", encoding="utf-8")
+
+    (ROOT / "assets" / "data").mkdir(parents=True, exist_ok=True)
+    (ROOT / "assets" / "data" / "content.json").write_text(
+        json.dumps({"version": 1, "categories": cats, "activities": acts, "games": games},
+                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    per = {}
+    for a in acts:
+        per[a["category_id"]] = per.get(a["category_id"], 0) + 1
+    print(f"categories={len(cats)} activities={len(acts)} games={len(games)}")
+    for c in cats:
+        print(f"  {c['slug']:22s} {per[c['id']]}")
+
+
+main()
