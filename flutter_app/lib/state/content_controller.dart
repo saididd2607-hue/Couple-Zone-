@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter/services.dart' show rootBundle;
 import '../core/utils.dart';
 import '../models/models.dart';
@@ -36,7 +36,6 @@ class ContentController extends ChangeNotifier {
   Map<String, Category> catById = {};
   Map<String, Activity> actById = {};
   Map<String, GameItem> gameById = {};
-  String? _loadedFor;
 
   void _index() {
     catById = {for (final c in categories) c.id: c};
@@ -96,7 +95,6 @@ class ContentController extends ChangeNotifier {
     favActivities = {};
     favGames = {};
     completions = [];
-    _loadedFor = null;
     notifyListeners();
   }
 

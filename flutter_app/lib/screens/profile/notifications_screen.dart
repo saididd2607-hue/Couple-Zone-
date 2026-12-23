@@ -4,7 +4,6 @@ import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../core/ui.dart';
 import '../../core/utils.dart';
-import '../../models/models.dart';
 import '../../state/other_controllers.dart';
 import 'settings_screen.dart';
 

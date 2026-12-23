@@ -391,7 +391,6 @@ class Avatar extends StatelessWidget {
   const Avatar({super.key, this.path, required this.name, this.size = 44});
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final initial = name.trim().isEmpty ? '♥' : String.fromCharCode(name.trim().runes.first).toUpperCase();
     final fallback = Container(
       width: size,

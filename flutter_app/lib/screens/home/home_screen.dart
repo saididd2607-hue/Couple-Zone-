@@ -58,8 +58,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final seed = couple.coupleId ?? auth.userId ?? 'solo';
     final daily = content.dailyChallenge(seed);
     final today = DateTime.now();
-    final seed = today.year * 10000 + today.month * 100 + today.day;
-    final recommended = (content.activities.toList()..shuffle(Random(seed))).take(8).toList();
+    final dayKey = today.year * 10000 + today.month * 100 + today.day;
+    final recommended = (content.activities.toList()..shuffle(Random(dayKey))).take(8).toList();
 
     return RefreshIndicator(
       onRefresh: _refresh,

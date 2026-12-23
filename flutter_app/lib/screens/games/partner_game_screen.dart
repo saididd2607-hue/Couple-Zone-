@@ -325,13 +325,13 @@ class _PartnerGameScreenState extends State<PartnerGameScreen> {
       else ...[
         _ResultRow(
           title: context.t('your_guess_about', {'name': pName}),
-          line: '${_opt(item, myGuess!.value, lang)}  →  ${_opt(item, thAns.value, lang)}',
+          line: '${_opt(item, myGuess.value, lang)}  →  ${_opt(item, thAns.value, lang)}',
           correct: myGuess.value == thAns.value,
         ),
         const SizedBox(height: 10),
         _ResultRow(
           title: context.t('their_guess_about_you', {'name': pName}),
-          line: '${_opt(item, thGuess.value, lang)}  →  ${_opt(item, myAns!.value, lang)}',
+          line: '${_opt(item, thGuess.value, lang)}  →  ${_opt(item, myAns.value, lang)}',
           correct: thGuess.value == myAns.value,
         ),
         _nextButton(context, r, s),
