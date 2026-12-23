@@ -19,7 +19,7 @@ jobs:
       - name: Write env.json
         run: |
           cat > env.json <<JSON
-          {"SUPABASE_URL":"${{ secrets.SUPABASE_URL }}","SUPABASE_ANON_KEY":"${{ secrets.SUPABASE_ANON_KEY }}","GOOGLE_AUTH":"${{ vars.GOOGLE_AUTH || 'false' }}"}
+          {"SUPABASE_URL":"${{ secrets.SUPABASE_URL || 'https://uatppfqdxzuwxmtpogmq.supabase.co' }}","SUPABASE_ANON_KEY":"${{ secrets.SUPABASE_ANON_KEY || 'sb_publishable_EFcDTkpSAWpGJ5pcDt-J7w_qp6__NvI' }}","GOOGLE_AUTH":"${{ vars.GOOGLE_AUTH || 'false' }}"}
           JSON
       - name: Restore signing key (optional)
         env:
