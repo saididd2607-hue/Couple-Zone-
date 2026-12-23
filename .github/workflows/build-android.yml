@@ -17,10 +17,15 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - name: Write env.json
+        env:
+          URL_SECRET: ${{ secrets.SUPABASE_URL }}
+          KEY_SECRET: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          cat > env.json <<JSON
-          {"SUPABASE_URL":"${{ secrets.SUPABASE_URL || 'https://uatppfqdxzuwxmtpogmq.supabase.co' }}","SUPABASE_ANON_KEY":"${{ secrets.SUPABASE_ANON_KEY || 'sb_publishable_EFcDTkpSAWpGJ5pcDt-J7w_qp6__NvI' }}","GOOGLE_AUTH":"${{ vars.GOOGLE_AUTH || 'false' }}"}
-          JSON
+          URL="$(echo "$URL_SECRET" | tr -d '[:space:]')"
+          KEY="$(echo "$KEY_SECRET" | tr -d '[:space:]')"
+          case "$URL" in https://*) ;; *) URL="https://uatppfqdxzuwxmtpogmq.supabase.co" ;; esac
+          [ ${#KEY} -gt 20 ] || KEY="sb_publishable_EFcDTkpSAWpGJ5pcDt-J7w_qp6__NvI"
+          printf '{"SUPABASE_URL":"%s","SUPABASE_ANON_KEY":"%s","GOOGLE_AUTH":"false"}\n' "$URL" "$KEY" > env.json
       - name: Restore signing key (optional)
         env:
           KS: ${{ secrets.KEYSTORE_BASE64 }}

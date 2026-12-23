@@ -2,8 +2,12 @@
 ///   flutter run --dart-define-from-file=env.json
 /// Only the public ANON key belongs here. Never ship the service-role key.
 class Env {
-  static const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-  static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
+  // Public values (safe to ship): the project URL and the publishable/anon key.
+  // Overridden by --dart-define / env.json when provided and non-empty.
+  static const _defaultUrl = 'https://uatppfqdxzuwxmtpogmq.supabase.co';
+  static const _defaultAnonKey = 'sb_publishable_EFcDTkpSAWpGJ5pcDt-J7w_qp6__NvI';
+  static const supabaseUrl = String.fromEnvironment('SUPABASE_URL', defaultValue: _defaultUrl);
+  static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY', defaultValue: _defaultAnonKey);
   static const googleEnabled = bool.fromEnvironment('GOOGLE_AUTH', defaultValue: false);
 
   /// Must match the intent-filter in AndroidManifest.xml and the Supabase
