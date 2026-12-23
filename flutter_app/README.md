@@ -10,7 +10,7 @@ Private, bilingual (English / Kiswahili) relationship app for couples. Flutter +
 
 ## 1. Supabase setup
 1. Create a project at supabase.com.
-2. SQL editor: run `supabase/migrations/20260101000000_couple_zone_schema.sql`.
+2. SQL editor: run `supabase/migrations/20260101000000_couple_zone_schema.sql`, then `20260101000100_harden_function_privileges.sql`.
 3. Then run `supabase/seed/01_categories_activities.sql` and `supabase/seed/02_games.sql`.
 4. Authentication > URL Configuration: add redirect URL `io.supabase.couplezone://login-callback/`.
    Authentication > Providers > Email: keep "Confirm email" ON.
