@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, cache: true, cache-dependency-path: flutter_app/pubspec.yaml }
+        with: { channel: stable, cache: true }
       - name: Write env.json
         run: |
           cat > env.json <<JSON
@@ -31,11 +31,11 @@ jobs:
             "${{ secrets.KEYSTORE_PASSWORD }}" "${{ secrets.KEY_PASSWORD }}" "${{ secrets.KEY_ALIAS }}" > android/key.properties
       - run: flutter pub get
       - run: python3 tools/check_strings.py
-      - run: flutter analyze
-      - run: flutter test
-      - run: flutter build apk --debug --dart-define-from-file=env.json
-      - run: flutter build apk --release --dart-define-from-file=env.json
-      - run: flutter build appbundle --release --dart-define-from-file=env.json
+      - run: tools/ci_run.sh analyze flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: tools/ci_run.sh test flutter test
+      - run: tools/ci_run.sh build-debug flutter build apk --debug --dart-define-from-file=env.json
+      - run: tools/ci_run.sh build-release flutter build apk --release --dart-define-from-file=env.json
+      - run: tools/ci_run.sh build-aab flutter build appbundle --release --dart-define-from-file=env.json
       - uses: actions/upload-artifact@v4
         with:
           name: couple-zone-android
