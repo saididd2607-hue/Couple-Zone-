@@ -62,3 +62,14 @@ For Play App Signing, upload the AAB; this key is the upload key. Replace it wit
 - Invitations are shared as an 8-character code (no deep-link handler).
 - Google Fonts are downloaded at runtime; bundle the fonts in `assets/` for fully offline typography.
 - Illustrations are generated gradient art per category unless an admin uploads an image.
+
+## Email verification by code (OTP)
+The app asks for the code from the confirmation e-mail. In Supabase: Authentication > Email Templates > **Confirm signup**,
+add the token to the template (keep the link if you like):
+```html
+<h2>Confirm your email address</h2>
+<p>Your verification code is:</p>
+<h1 style="letter-spacing:6px">{{ .Token }}</h1>
+<p>Or follow this link: <a href="{{ .ConfirmationURL }}">Confirm email address</a></p>
+```
+Supabase's built-in mailer is heavily rate limited; for real users configure custom SMTP (Authentication > SMTP Settings).

@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../../core/env.dart';
 import '../../core/errors.dart';
@@ -117,15 +119,8 @@ class _LoginScreenState extends State<LoginScreen> {
               padding: const EdgeInsets.only(bottom: 10),
               child: OutlinedButton.icon(
                 icon: const Icon(Icons.mark_email_unread_outlined),
-                label: Text(context.t('resend_verification')),
-                onPressed: () async {
-                  try {
-                    await context.read<Api>().resendVerification(_unconfirmedEmail!);
-                    if (mounted) showSnack(context, context.t('verification_sent'));
-                  } catch (e) {
-                    if (mounted) showError(context, e);
-                  }
-                },
+                label: Text(context.t('enter_code')),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CheckEmailScreen(email: _unconfirmedEmail!))),
               ),
             ),
           PrimaryButton(label: context.t('log_in'), loading: _busy, onPressed: _submit),
@@ -234,36 +229,122 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 }
 
+/// Six-digit code entry shared by the post-sign-up screen and the "signed in
+/// but not verified" screen. The e-mail also carries a link; either works.
+class _OtpForm extends StatefulWidget {
+  final String email;
+  final VoidCallback? onVerified;
+  const _OtpForm({required this.email, this.onVerified});
+  @override
+  State<_OtpForm> createState() => _OtpFormState();
+}
+
+class _OtpFormState extends State<_OtpForm> {
+  final _code = TextEditingController();
+  bool _busy = false;
+  int _cooldown = 45;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startCooldown();
+  }
+
+  void _startCooldown([int s = 45]) {
+    _timer?.cancel();
+    setState(() => _cooldown = s);
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return t.cancel();
+      setState(() => _cooldown = _cooldown > 0 ? _cooldown - 1 : 0);
+      if (_cooldown == 0) t.cancel();
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _code.dispose();
+    super.dispose();
+  }
+
+  Future<void> _verify() async {
+    final code = _code.text.trim();
+    if (code.length < 6) {
+      showSnack(context, context.t('otp_short'), error: true);
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await context.read<Api>().verifySignupCode(widget.email, code);
+      if (mounted) widget.onVerified?.call();
+    } catch (e) {
+      if (mounted) showError(context, e);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _resend() async {
+    try {
+      await context.read<Api>().resendVerification(widget.email);
+      if (!mounted) return;
+      showSnack(context, context.t('verification_sent'));
+      _startCooldown(60);
+    } catch (e) {
+      if (mounted) {
+        showError(context, e);
+        _startCooldown(60);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      TextField(
+        controller: _code,
+        keyboardType: TextInputType.number,
+        textAlign: TextAlign.center,
+        maxLength: 10,
+        autofillHints: const [AutofillHints.oneTimeCode],
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        style: const TextStyle(fontSize: 28, letterSpacing: 8, fontWeight: FontWeight.w800),
+        decoration: InputDecoration(counterText: '', labelText: context.t('otp_code'), hintText: '••••••'),
+        onSubmitted: (_) => _verify(),
+      ),
+      const SizedBox(height: 14),
+      PrimaryButton(label: context.t('verify'), loading: _busy, onPressed: _verify, icon: Icons.verified_outlined),
+      const SizedBox(height: 10),
+      OutlinedButton.icon(
+        icon: const Icon(Icons.refresh),
+        label: Text(_cooldown > 0 ? context.t('resend_in', {'s': '$_cooldown'}) : context.t('resend_verification')),
+        onPressed: _cooldown > 0 ? null : _resend,
+      ),
+    ]);
+  }
+}
+
 class CheckEmailScreen extends StatelessWidget {
   final String email;
   const CheckEmailScreen({super.key, required this.email});
   @override
   Widget build(BuildContext context) {
     return _AuthFrame(
-      title: context.t('check_email'),
-      subtitle: context.t('check_email_sub', {'email': email}),
+      showBack: true,
+      title: context.t('otp_title'),
+      subtitle: context.t('otp_sub', {'email': email}),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        OutlinedButton.icon(
-          icon: const Icon(Icons.refresh),
-          label: Text(context.t('resend_verification')),
-          onPressed: () async {
-            try {
-              await context.read<Api>().resendVerification(email);
-              if (context.mounted) showSnack(context, context.t('verification_sent'));
-            } catch (e) {
-              if (context.mounted) showError(context, e);
-            }
-          },
-        ),
+        // Verifying signs the user in; the root widget then switches to the app.
+        _OtpForm(email: email, onVerified: () => Navigator.of(context).popUntil((r) => r.isFirst)),
         const SizedBox(height: 12),
-        PrimaryButton(label: context.t('back_to_login'), onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst)),
+        TextButton(onPressed: () => Navigator.of(context).popUntil((r) => r.isFirst), child: Text(context.t('back_to_login'))),
       ]),
     );
   }
 }
 
-/// Shown for a signed-in user whose address is not verified (rare; e.g. a
-/// project that enabled confirmation after the account was created).
+/// Shown for a signed-in user whose address is not verified yet.
 class VerifyEmailScreen extends StatelessWidget {
   const VerifyEmailScreen({super.key});
   @override
@@ -271,23 +352,12 @@ class VerifyEmailScreen extends StatelessWidget {
     final auth = context.watch<AuthController>();
     final email = auth.user?.email ?? '';
     return _AuthFrame(
-      title: context.t('verify_email'),
-      subtitle: context.t('check_email_sub', {'email': email}),
+      title: context.t('otp_title'),
+      subtitle: context.t('otp_sub', {'email': email}),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        OutlinedButton.icon(
-          icon: const Icon(Icons.refresh),
-          label: Text(context.t('resend_verification')),
-          onPressed: () async {
-            try {
-              await context.read<Api>().resendVerification(email);
-              if (context.mounted) showSnack(context, context.t('verification_sent'));
-            } catch (e) {
-              if (context.mounted) showError(context, e);
-            }
-          },
-        ),
+        _OtpForm(email: email),
         const SizedBox(height: 12),
-        PrimaryButton(label: context.t('log_out'), onPressed: () => auth.signOut()),
+        TextButton(onPressed: () => auth.signOut(), child: Text(context.t('log_out'))),
       ]),
     );
   }

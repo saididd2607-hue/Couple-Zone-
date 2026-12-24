@@ -32,6 +32,10 @@ class Api {
   Future<void> resendVerification(String email) =>
       c.auth.resend(type: OtpType.signup, email: email.trim(), emailRedirectTo: Env.authRedirect);
 
+  /// Confirms a sign-up with the numeric code from the e-mail.
+  Future<AuthResponse> verifySignupCode(String email, String code) =>
+      c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.signup);
+
   Future<void> updatePassword(String password) => c.auth.updateUser(UserAttributes(password: password));
 
   Future<void> signInWithGoogle() => c.auth.signInWithOAuth(OAuthProvider.google, redirectTo: Env.authRedirect);

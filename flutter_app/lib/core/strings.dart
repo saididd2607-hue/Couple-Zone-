@@ -467,6 +467,14 @@ const Map<String, String> _en = {
   'waiting_live': 'Waiting for your partner to join. This screen updates by itself.',
   'share_text_link': '{name} invited you to Couple Zone 💕\n1. Install the app\n2. Open this link: {link}\nOr enter the code: {code}',
   'copy_invite': 'Copy invite',
+  'otp_title': 'Enter your code',
+  'otp_sub': 'We sent a verification code to {email}. Type it below.',
+  'otp_code': 'Verification code',
+  'otp_short': 'Enter the full code from your e-mail.',
+  'verify': 'Verify',
+  'resend_in': 'Resend in {s}s',
+  'enter_code': 'Enter verification code',
+  'err_otp_invalid': 'That code is wrong or has expired. Request a new one.',
 };
 
 const Map<String, String> _sw = {
@@ -869,4 +877,12 @@ const Map<String, String> _sw = {
   'waiting_live': 'Tunamsubiri mwenza wako ajiunge. Skrini hii inajisasisha yenyewe.',
   'share_text_link': '{name} amekualika kwenye Couple Zone 💕\n1. Sakinisha programu\n2. Fungua kiungo hiki: {link}\nAu weka msimbo: {code}',
   'copy_invite': 'Nakili mwaliko',
+  'otp_title': 'Weka msimbo wako',
+  'otp_sub': 'Tumetuma msimbo wa uthibitisho kwa {email}. Uandike hapa chini.',
+  'otp_code': 'Msimbo wa uthibitisho',
+  'otp_short': 'Weka msimbo kamili kutoka kwenye barua pepe yako.',
+  'verify': 'Thibitisha',
+  'resend_in': 'Tuma tena baada ya sekunde {s}',
+  'enter_code': 'Weka msimbo wa uthibitisho',
+  'err_otp_invalid': 'Msimbo si sahihi au muda wake umeisha. Omba mpya.',
 };

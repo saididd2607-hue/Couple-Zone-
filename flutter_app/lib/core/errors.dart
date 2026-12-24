@@ -7,6 +7,7 @@ String errorKey(Object e) {
   if (isNetworkError(e)) return 'err_network';
   if (e is AuthException) {
     final m = e.message.toLowerCase();
+    if (m.contains('token has expired') || m.contains('otp') || m.contains('invalid token')) return 'err_otp_invalid';
     if (m.contains('invalid login')) return 'err_invalid_login';
     if (m.contains('not confirmed')) return 'err_email_not_confirmed';
     if (m.contains('already registered') || m.contains('already been registered')) return 'err_already_registered';
