@@ -16,6 +16,8 @@ import 'services/notification_service.dart';
 import 'state/auth_controller.dart';
 import 'state/content_controller.dart';
 import 'state/couple_controller.dart';
+import 'state/invite_link_controller.dart';
+import 'screens/couple/couple_screen.dart';
 import 'state/other_controllers.dart';
 import 'state/settings_controller.dart';
 
@@ -31,6 +33,7 @@ class _CoupleZoneAppState extends State<CoupleZoneApp> {
   late final Api api = Api();
   late final NotificationService notifier = NotificationService();
   late final SettingsController settings = SettingsController(store, api, notifier);
+  late final InviteLinkController inviteLinks = InviteLinkController(widget.prefs);
   AuthController? auth;
   CoupleController? couple;
   ContentController? content;
@@ -48,6 +51,7 @@ class _CoupleZoneAppState extends State<CoupleZoneApp> {
       progress = ProgressController(api);
       notifications = NotificationsController(api);
       memories = MemoriesController(api);
+      inviteLinks.start();
     }
   }
 
@@ -59,6 +63,7 @@ class _CoupleZoneAppState extends State<CoupleZoneApp> {
         Provider<LocalStore>.value(value: store),
         Provider<NotificationService>.value(value: notifier),
         ChangeNotifierProvider<SettingsController>.value(value: settings),
+        ChangeNotifierProvider<InviteLinkController>.value(value: inviteLinks),
         if (Env.isConfigured) ...[
           ChangeNotifierProvider<AuthController>.value(value: auth!),
           ChangeNotifierProvider<CoupleController>.value(value: couple!),
@@ -100,6 +105,7 @@ class _Root extends StatefulWidget {
 class _RootState extends State<_Root> with WidgetsBindingObserver {
   String? _bootedFor;
   bool _minSplash = false;
+  bool _openingInvite = false;
 
   @override
   void initState() {
@@ -187,6 +193,18 @@ class _RootState extends State<_Root> with WidgetsBindingObserver {
       page = const VerifyEmailScreen(key: ValueKey('verify'));
     } else {
       page = const HomeShell(key: ValueKey('home'));
+      final links = context.watch<InviteLinkController>();
+      if (links.pending != null && !_openingInvite) {
+        _openingInvite = true;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          final code = links.pending;
+          links.clear();
+          _openingInvite = false;
+          if (code == null) return;
+          Navigator.of(context).push(MaterialPageRoute(builder: (_) => CoupleScreen(initialCode: code)));
+        });
+      }
     }
     return AnimatedSwitcher(duration: const Duration(milliseconds: 500), child: page);
   }

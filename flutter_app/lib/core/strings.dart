@@ -457,6 +457,16 @@ const Map<String, String> _en = {
   'your_progress': 'Your progress',
   'your_secret': 'Your secret',
   'your_turn': 'Your turn',
+  'invite_link_in_couple': 'You already have a space. Leave it first if you want to join this invitation.',
+  'paste': 'Paste',
+  'unit_d': 'd',
+  'unit_h': 'h',
+  'unit_m': 'm',
+  'invite_expired': 'This code has expired. Create a new one.',
+  'expires_in': 'Expires in {time}',
+  'waiting_live': 'Waiting for your partner to join. This screen updates by itself.',
+  'share_text_link': '{name} invited you to Couple Zone 💕\n1. Install the app\n2. Open this link: {link}\nOr enter the code: {code}',
+  'copy_invite': 'Copy invite',
 };
 
 const Map<String, String> _sw = {
@@ -849,4 +859,14 @@ const Map<String, String> _sw = {
   'your_progress': 'Maendeleo yako',
   'your_secret': 'Siri yako',
   'your_turn': 'Zamu yako',
+  'invite_link_in_couple': 'Tayari una nafasi. Iache kwanza ukitaka kukubali mwaliko huu.',
+  'paste': 'Bandika',
+  'unit_d': 'siku',
+  'unit_h': 'saa',
+  'unit_m': 'dak',
+  'invite_expired': 'Msimbo huu umeisha muda. Tengeneza mpya.',
+  'expires_in': 'Unaisha baada ya {time}',
+  'waiting_live': 'Tunamsubiri mwenza wako ajiunge. Skrini hii inajisasisha yenyewe.',
+  'share_text_link': '{name} amekualika kwenye Couple Zone 💕\n1. Sakinisha programu\n2. Fungua kiungo hiki: {link}\nAu weka msimbo: {code}',
+  'copy_invite': 'Nakili mwaliko',
 };

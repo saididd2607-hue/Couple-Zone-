@@ -28,6 +28,13 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Invitation links: couplezone://invite?code=XXXXXXXX -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="couplezone" android:host="invite"/>
+            </intent-filter>
             <!-- Supabase auth callback: email confirmation, password reset, Google OAuth -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>

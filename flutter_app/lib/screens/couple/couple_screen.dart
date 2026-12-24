@@ -1,17 +1,22 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../core/env.dart';
 import '../../core/strings.dart';
 import '../../core/theme.dart';
 import '../../core/ui.dart';
 import '../../core/utils.dart';
 import '../../state/auth_controller.dart';
 import '../../state/couple_controller.dart';
+import '../../state/invite_link_controller.dart';
 import '../../state/other_controllers.dart';
 
 class CoupleScreen extends StatelessWidget {
-  const CoupleScreen({super.key});
+  /// Set when the screen is opened from an invitation link.
+  final String? initialCode;
+  const CoupleScreen({super.key, this.initialCode});
   @override
   Widget build(BuildContext context) {
     final couple = context.watch<CoupleController>();
@@ -26,10 +31,22 @@ class CoupleScreen extends StatelessWidget {
                   child: ListView(padding: const EdgeInsets.all(16), children: [
                     _StatusCard(couple: couple),
                     const SizedBox(height: 16),
-                    if (couple.status == ConnectionStatus.none) ...[
-                      const _CreateCard(),
+                    if (initialCode != null && couple.status != ConnectionStatus.none) ...[
+                      AppCard(
+                        child: Row(children: [
+                          const Icon(Icons.info_outline, color: AppColors.gold),
+                          const SizedBox(width: 12),
+                          Expanded(child: Text(context.t('invite_link_in_couple'))),
+                        ]),
+                      ),
                       const SizedBox(height: 16),
-                      const _JoinCard(),
+                    ],
+                    if (couple.status == ConnectionStatus.none) ...[
+                      if (initialCode == null) ...[
+                        const _CreateCard(),
+                        const SizedBox(height: 16),
+                      ],
+                      _JoinCard(initialCode: initialCode),
                     ] else if (couple.status == ConnectionStatus.waiting)
                       const _InviteCard()
                     else
@@ -117,7 +134,8 @@ class _CreateCardState extends State<_CreateCard> {
 }
 
 class _JoinCard extends StatefulWidget {
-  const _JoinCard();
+  final String? initialCode;
+  const _JoinCard({this.initialCode});
   @override
   State<_JoinCard> createState() => _JoinCardState();
 }
@@ -125,6 +143,29 @@ class _JoinCard extends StatefulWidget {
 class _JoinCardState extends State<_JoinCard> {
   final _code = TextEditingController();
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final c = widget.initialCode;
+    if (c != null) {
+      _code.text = c;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _lookup();
+      });
+    }
+  }
+
+  Future<void> _paste() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final code = InviteLinkController.extractCode(data?.text ?? '');
+    if (!mounted) return;
+    if (code == null) {
+      showSnack(context, context.t('code_8'), error: true);
+    } else {
+      setState(() => _code.text = code);
+    }
+  }
 
   @override
   void dispose() {
@@ -198,7 +239,12 @@ class _JoinCardState extends State<_JoinCard> {
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')), UpperCaseFormatter()],
           style: const TextStyle(fontSize: 22, letterSpacing: 6, fontWeight: FontWeight.w800),
           textAlign: TextAlign.center,
-          decoration: InputDecoration(hintText: 'XXXXXXXX', counterText: '', labelText: context.t('invitation_code')),
+          decoration: InputDecoration(
+            hintText: 'XXXXXXXX',
+            counterText: '',
+            labelText: context.t('invitation_code'),
+            suffixIcon: IconButton(tooltip: context.t('paste'), icon: const Icon(Icons.content_paste), onPressed: _paste),
+          ),
         ),
         const SizedBox(height: 12),
         PrimaryButton(label: context.t('continue_label'), loading: _busy, onPressed: _lookup),
@@ -221,6 +267,40 @@ class _InviteCard extends StatefulWidget {
 
 class _InviteCardState extends State<_InviteCard> {
   bool _busy = false;
+  Timer? _tick;
+  Timer? _poll;
+
+  @override
+  void initState() {
+    super.initState();
+    // Refresh the countdown, and re-check the space in case a realtime event
+    // was missed (e.g. a flaky connection) while we wait for the partner.
+    _tick = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (mounted) setState(() {});
+    });
+    _poll = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (mounted) context.read<CoupleController>().load(silent: true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    _poll?.cancel();
+    super.dispose();
+  }
+
+  String _remaining(Duration d) {
+    if (d.inDays >= 1) return '${d.inDays}${context.t('unit_d')} ${d.inHours % 24}${context.t('unit_h')}';
+    if (d.inHours >= 1) return '${d.inHours}${context.t('unit_h')} ${d.inMinutes % 60}${context.t('unit_m')}';
+    return '${d.inMinutes.clamp(1, 59)}${context.t('unit_m')}';
+  }
+
+  String _shareText(String name, String code) {
+    final base = Env.inviteLandingUrl;
+    final link = base.isEmpty ? 'couplezone://invite?code=$code' : '$base${base.contains('?') ? '&' : '?'}code=$code';
+    return context.t('share_text_link', {'name': name, 'code': code, 'link': link});
+  }
 
   Future<void> _run(Future<void> Function() f) async {
     setState(() => _busy = true);
@@ -238,6 +318,8 @@ class _InviteCardState extends State<_InviteCard> {
     final couple = context.watch<CoupleController>();
     final auth = context.read<AuthController>();
     final inv = couple.invite;
+    final left = inv?.expiresAt.difference(DateTime.now());
+    final expired = left != null && left.isNegative;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       AppCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -245,32 +327,42 @@ class _InviteCardState extends State<_InviteCard> {
           const SizedBox(height: 4),
           Text(context.t('share_code_sub')),
           const SizedBox(height: 16),
-          if (inv == null)
+          if (inv == null || expired) ...[
+            if (expired) ...[
+              Text(context.t('invite_expired'), style: TextStyle(color: Theme.of(context).colorScheme.error, fontWeight: FontWeight.w700)),
+              const SizedBox(height: 10),
+            ],
             PrimaryButton(label: context.t('generate_code'), loading: _busy, onPressed: () => _run(() async {
                   await couple.newInvite();
-                }))
-          else ...[
+                })),
+          ] else ...[
             Container(
               padding: const EdgeInsets.symmetric(vertical: 18),
               decoration: BoxDecoration(color: AppColors.wine.fade(0.1), borderRadius: BorderRadius.circular(18)),
               child: SelectableText(inv.code, textAlign: TextAlign.center, style: const TextStyle(fontSize: 32, letterSpacing: 8, fontWeight: FontWeight.w900, color: AppColors.wine)),
             ),
             const SizedBox(height: 6),
-            Text(context.t('code_expires', {'date': fmtDate(inv.expiresAt.toLocal(), context.lang)}), textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurface.fade(0.6))),
+            Text(context.t('expires_in', {'time': _remaining(left!)}), textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurface.fade(0.6))),
+            const SizedBox(height: 10),
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+              const SizedBox(width: 8),
+              Text(context.t('waiting_live'), style: const TextStyle(fontSize: 12.5)),
+            ]),
             const SizedBox(height: 14),
             PrimaryButton(
               icon: Icons.share,
               label: context.t('share_invite'),
-              onPressed: () => Share.share(context.t('share_text', {'name': auth.displayName, 'code': inv.code})),
+              onPressed: () => Share.share(_shareText(auth.displayName, inv.code)),
             ),
             const SizedBox(height: 10),
             Row(children: [
               Expanded(
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.copy, size: 18),
-                  label: Text(context.t('copy')),
+                  label: Text(context.t('copy_invite')),
                   onPressed: () async {
-                    await Clipboard.setData(ClipboardData(text: inv.code));
+                    await Clipboard.setData(ClipboardData(text: _shareText(auth.displayName, inv.code)));
                     if (context.mounted) showSnack(context, context.t('copied'));
                   },
                 ),

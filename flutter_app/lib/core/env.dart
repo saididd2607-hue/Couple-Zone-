@@ -8,6 +8,9 @@ class Env {
   static const _defaultAnonKey = 'sb_publishable_EFcDTkpSAWpGJ5pcDt-J7w_qp6__NvI';
   static const supabaseUrl = String.fromEnvironment('SUPABASE_URL', defaultValue: _defaultUrl);
   static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY', defaultValue: _defaultAnonKey);
+  /// Optional https landing page for invitation links (see invite-landing/).
+  /// Empty = share only the code and the couplezone:// link.
+  static const inviteLandingUrl = String.fromEnvironment('INVITE_LANDING_URL');
   static const googleEnabled = bool.fromEnvironment('GOOGLE_AUTH', defaultValue: false);
 
   /// Must match the intent-filter in AndroidManifest.xml and the Supabase

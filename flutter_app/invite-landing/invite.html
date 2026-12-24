@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Couple Zone invitation</title>
+<style>
+  :root{--plum:#3B1F36;--wine:#8E3B5A;--cream:#FBF6F2}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#3B1F36,#1B1420);font-family:system-ui,sans-serif;color:#2a1a28;padding:20px}
+  main{background:var(--cream);border-radius:28px;padding:32px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px #0006}
+  .heart{font-size:54px}
+  h1{font-size:24px;margin:8px 0}
+  p{line-height:1.5;margin:8px 0}
+  .code{font-size:32px;letter-spacing:8px;font-weight:800;color:var(--wine);background:#8E3B5A1a;border-radius:16px;padding:14px;margin:16px 0}
+  a.btn{display:block;background:linear-gradient(90deg,#8E3B5A,#B06070);color:#fff;text-decoration:none;font-weight:700;padding:16px;border-radius:18px;margin-top:12px}
+  a.alt{background:none;color:var(--wine);border:2px solid var(--wine)}
+  small{color:#6b5a68}
+</style>
+</head>
+<body>
+<main>
+  <div class="heart">💕</div>
+  <h1 id="t">You're invited to Couple Zone</h1>
+  <p id="p">Open the app to join your partner's private space.</p>
+  <div class="code" id="code">--------</div>
+  <a class="btn" id="open" href="#">Open in Couple Zone</a>
+  <a class="btn alt" id="dl" href="#">Install the app</a>
+  <p><small id="s">If the app does not open, install it first, then open this link again or type the code above.</small></p>
+</main>
+<script>
+  // Set to the page/URL where people download the APK (e.g. a GitHub release).
+  var DOWNLOAD_URL = "https://github.com/saididd2607-hue/Couple-Zone-/actions";
+  var q = new URLSearchParams(location.search);
+  var code = (q.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  var sw = (navigator.language || "").toLowerCase().indexOf("sw") === 0;
+  var $ = function (id) { return document.getElementById(id); };
+  if (sw) {
+    $("t").textContent = "Umealikwa kwenye Couple Zone";
+    $("p").textContent = "Fungua programu ili ujiunge na nafasi ya siri ya mwenza wako.";
+    $("open").textContent = "Fungua Couple Zone";
+    $("dl").textContent = "Sakinisha programu";
+    $("s").textContent = "Programu isipofunguka, isakinishe kwanza kisha ufungue kiungo hiki tena au andika msimbo ulio juu.";
+  }
+  $("code").textContent = code || "--------";
+  var scheme = "couplezone://invite?code=" + code;
+  var ua = navigator.userAgent || "";
+  var intent = "intent://invite?code=" + code + "#Intent;scheme=couplezone;package=com.couplezone.app;end";
+  var href = /Android/i.test(ua) ? intent : scheme;
+  $("open").href = href;
+  $("dl").href = DOWNLOAD_URL;
+  if (code && /Android/i.test(ua)) setTimeout(function () { location.href = href; }, 400);
+</script>
+</body>
+</html>
