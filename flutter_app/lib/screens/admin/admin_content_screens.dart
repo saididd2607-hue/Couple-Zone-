@@ -10,13 +10,14 @@ import '../../models/models.dart';
 import '../../services/api.dart';
 import '../../state/content_controller.dart';
 
-Future<String?> _pickIllustration(BuildContext context, Api api) async {
-  final x = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 1600, maxHeight: 1600, imageQuality: 85);
+Future<String?> _pickIllustration(BuildContext context, Api api, {bool activity = false}) async {
+  // Activity photos are stored small (<= 1 MB bucket limit) for fast loading.
+  final x = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: activity ? 900 : 1600, maxHeight: activity ? 900 : 1600, imageQuality: activity ? 80 : 85);
   if (x == null) return null;
   final Uint8List bytes = await x.readAsBytes();
   var ext = x.name.contains('.') ? x.name.split('.').last.toLowerCase() : 'jpg';
   if (!const ['jpg', 'jpeg', 'png', 'webp'].contains(ext)) ext = 'jpg';
-  return api.adminUploadIllustration(bytes, ext);
+  return api.adminUploadIllustration(bytes, ext, activity: activity);
 }
 
 // ------------------------------------------------------------- activities
@@ -144,7 +145,7 @@ class _AdminActivityEditorState extends State<AdminActivityEditor> {
   Future<void> _upload() async {
     setState(() => _uploading = true);
     try {
-      final p = await _pickIllustration(context, context.read<Api>());
+      final p = await _pickIllustration(context, context.read<Api>(), activity: true);
       if (p != null) setState(() => _image = p);
     } catch (e) {
       if (mounted) showError(context, e);

@@ -73,3 +73,11 @@ add the token to the template (keep the link if you like):
 <p>Or follow this link: <a href="{{ .ConfirmationURL }}">Confirm email address</a></p>
 ```
 Supabase's built-in mailer is heavily rate limited; for real users configure custom SMTP (Authentication > SMTP Settings).
+
+## Activity photos
+
+Each activity shows a square rounded thumbnail (`activities.image_path`).
+- Bucket: `activity-images` (public read, admin write, 1 MB limit). Migration: `supabase/migrations/20260101000200_activity_images.sql`.
+- `image_path = 'activity-images/<file>'` is read from that bucket; any other value is a legacy path in `illustrations`. If a photo is missing or fails to load, the app falls back to the category image, then to the generated gradient art.
+- One photo at a time: Admin panel → Activities → edit → upload.
+- All at once: name files after the slug (`communication-01.jpg`, see `tools/activity_manifest.csv`) and run `python3 tools/import_activity_images.py ./photos --apply` (admin login, anon key only).

@@ -174,16 +174,49 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
                   )
                 : RefreshIndicator(
                     onRefresh: content.load,
-                    child: ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
-                      itemCount: list.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 10),
-                      itemBuilder: (_, i) => ActivityTile(activity: list[i]),
-                    ),
+                    child: LayoutBuilder(builder: (context, box) {
+                      final wide = box.maxWidth >= 720;
+                      final pad = EdgeInsets.fromLTRB(wide ? 24 : 16, 4, wide ? 24 : 16, 20);
+                      if (!wide) {
+                        return ListView.separated(
+                          padding: pad,
+                          itemCount: list.length,
+                          separatorBuilder: (_, __) => const _RowDivider(),
+                          itemBuilder: (_, i) => ActivityTile(activity: list[i]),
+                        );
+                      }
+                      // Tablets / desktop: 2 or 3 columns, same row design.
+                      return Align(
+                        alignment: Alignment.topCenter,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 1200),
+                          child: GridView.builder(
+                            padding: pad,
+                            itemCount: list.length,
+                            gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 520,
+                              mainAxisExtent: 148,
+                              crossAxisSpacing: 28,
+                              mainAxisSpacing: 0,
+                            ),
+                            itemBuilder: (_, i) => Column(children: [
+                              Expanded(child: ActivityTile(activity: list[i])),
+                              const _RowDivider(),
+                            ]),
+                          ),
+                        ),
+                      );
+                    }),
                   ),
       ),
     ]);
   }
+}
+
+class _RowDivider extends StatelessWidget {
+  const _RowDivider();
+  @override
+  Widget build(BuildContext context) => Divider(height: 1, thickness: 1, color: Theme.of(context).colorScheme.onSurface.fade(0.08));
 }
 
 class ActivityTile extends StatelessWidget {
@@ -198,39 +231,50 @@ class ActivityTile extends StatelessWidget {
     final fav = content.isFavActivity(activity.id);
     final done = content.completedCount(activity.id) > 0;
     final color = hexColor(cat?.color ?? '#8E3B5A');
-    return AppCard(
-      padding: const EdgeInsets.all(10),
+    final scheme = Theme.of(context).colorScheme;
+    final other = lang == 'sw' ? 'en' : 'sw';
+    // Both languages are always shown; the active language comes first.
+    final bodyStyle = TextStyle(fontSize: 12.5, height: 1.3, color: scheme.onSurface.fade(0.75));
+    final subStyle = TextStyle(fontSize: 12, height: 1.3, fontStyle: FontStyle.italic, color: scheme.onSurface.fade(0.55));
+    return InkWell(
+      borderRadius: BorderRadius.circular(16),
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ActivityDetailScreen(activityId: activity.id))),
-      child: Row(children: [
-        SizedBox(
-          width: 76,
-          height: 76,
-          child: CategoryArt(color: color, icon: iconFor(cat?.icon ?? 'favorite'), imagePath: activity.imagePath ?? cat?.imagePath, radius: 16, height: 76),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(activity.title(lang), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-            const SizedBox(height: 4),
-            Text(activity.desc(lang), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: Theme.of(context).colorScheme.onSurface.fade(0.7))),
-            const SizedBox(height: 6),
-            Wrap(spacing: 6, runSpacing: 4, children: [
-              Pill('${activity.minutes} ${context.t('min')}', icon: Icons.schedule, color: color),
-              if (done) Pill(context.t('done'), icon: Icons.check, color: const Color(0xFF3F7C85)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SizedBox.square(
+            dimension: 88,
+            child: CategoryArt(color: color, icon: iconFor(cat?.icon ?? 'favorite'), imagePath: activity.imagePath ?? cat?.imagePath, radius: 16, height: 88),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(activity.title(lang), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5, height: 1.2)),
+              const SizedBox(height: 4),
+              Wrap(spacing: 6, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Pill('${activity.minutes} ${context.t('min')}', icon: Icons.schedule, color: color),
+                if (done) Pill(context.t('done'), icon: Icons.check, color: const Color(0xFF3F7C85)),
+              ]),
+              const SizedBox(height: 6),
+              Text(activity.desc(lang), maxLines: 2, overflow: TextOverflow.ellipsis, style: bodyStyle),
+              const SizedBox(height: 2),
+              Text(activity.desc(other), maxLines: 2, overflow: TextOverflow.ellipsis, style: subStyle),
             ]),
-          ]),
-        ),
-        IconButton(
-          icon: Icon(fav ? Icons.favorite : Icons.favorite_border, color: fav ? Theme.of(context).colorScheme.primary : null),
-          onPressed: () async {
-            try {
-              await content.toggleFavActivity(activity.id);
-            } catch (e) {
-              if (context.mounted) showError(context, e);
-            }
-          },
-        ),
-      ]),
+          ),
+          IconButton(
+            visualDensity: VisualDensity.compact,
+            tooltip: context.t('favorites'),
+            icon: Icon(fav ? Icons.favorite : Icons.favorite_border, color: fav ? scheme.primary : null),
+            onPressed: () async {
+              try {
+                await content.toggleFavActivity(activity.id);
+              } catch (e) {
+                if (context.mounted) showError(context, e);
+              }
+            },
+          ),
+        ]),
+      ),
     );
   }
 }

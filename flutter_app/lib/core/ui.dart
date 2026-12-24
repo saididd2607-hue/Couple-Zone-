@@ -309,11 +309,22 @@ class CategoryArt extends StatelessWidget {
       child: Center(child: Icon(icon, size: (height ?? 120) * 0.42, color: Colors.white.fade(0.92))),
     );
     if (imagePath != null) {
-      final url = Supabase.instance.client.storage.from('illustrations').getPublicUrl(imagePath!);
+      // 'activity-images/<file>' lives in the activity-images bucket; anything
+      // else is a legacy path in the illustrations bucket.
+      const prefix = 'activity-images/';
+      final isActivity = imagePath!.startsWith(prefix);
+      final bucket = isActivity ? 'activity-images' : 'illustrations';
+      final objectPath = isActivity ? imagePath!.substring(prefix.length) : imagePath!;
+      final url = Supabase.instance.client.storage.from(bucket).getPublicUrl(objectPath);
+      final px = ((height ?? 120) * MediaQuery.devicePixelRatioOf(context)).round().clamp(96, 1200);
       art = CachedNetworkImage(
         imageUrl: url,
-        cacheKey: 'ill/$imagePath',
+        cacheKey: '$bucket/$objectPath',
         fit: BoxFit.cover,
+        width: double.infinity,
+        height: height,
+        memCacheWidth: px,
+        fadeInDuration: const Duration(milliseconds: 180),
         placeholder: (_, __) => art,
         errorWidget: (_, __, ___) => art,
       );

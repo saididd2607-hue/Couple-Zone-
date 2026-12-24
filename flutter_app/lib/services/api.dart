@@ -403,11 +403,15 @@ class Api {
     }
   }
 
-  Future<String> adminUploadIllustration(Uint8List bytes, String ext) async {
+  /// Uploads an image and returns the value to store in `image_path`.
+  /// Activity photos go to the `activity-images` bucket and are returned with
+  /// the `activity-images/` prefix so the UI knows which bucket to read.
+  Future<String> adminUploadIllustration(Uint8List bytes, String ext, {bool activity = false}) async {
     final path = '${randomToken(16)}.$ext';
     final type = ext == 'png' ? 'image/png' : (ext == 'webp' ? 'image/webp' : 'image/jpeg');
-    await c.storage.from('illustrations').uploadBinary(path, bytes, fileOptions: FileOptions(contentType: type));
-    return path;
+    final bucket = activity ? 'activity-images' : 'illustrations';
+    await c.storage.from(bucket).uploadBinary(path, bytes, fileOptions: FileOptions(contentType: type));
+    return activity ? 'activity-images/$path' : path;
   }
 
   Future<List<ReportRow>> adminReports({bool openOnly = true}) async {
