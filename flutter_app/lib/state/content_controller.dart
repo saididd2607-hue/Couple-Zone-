@@ -38,6 +38,13 @@ class ContentController extends ChangeNotifier {
   Map<String, GameItem> gameById = {};
 
   void _index() {
+    // Deterministic order: category order, then activity slug. (Row order from
+    // the database is not guaranteed and changes whenever a row is updated.)
+    final rank = {for (var i = 0; i < categories.length; i++) categories[i].id: i};
+    activities.sort((a, b) {
+      final c = (rank[a.categoryId] ?? 999).compareTo(rank[b.categoryId] ?? 999);
+      return c != 0 ? c : (a.slug ?? a.id).compareTo(b.slug ?? b.id);
+    });
     catById = {for (final c in categories) c.id: c};
     actById = {for (final a in activities) a.id: a};
     gameById = {for (final g in games) g.id: g};
