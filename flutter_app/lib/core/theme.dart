@@ -88,7 +88,7 @@ class AppTheme {
         side: BorderSide(color: scheme.onSurface.fade(0.12)),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(builders: {
-        TargetPlatform.android: ZoomPageTransitionsBuilder(),
+        TargetPlatform.android: FadeUpwardsPageTransitionsBuilder(),
       }),
     );
   }

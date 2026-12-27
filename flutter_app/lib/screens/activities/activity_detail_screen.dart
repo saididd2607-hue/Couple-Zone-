@@ -20,6 +20,25 @@ class ActivityDetailScreen extends StatefulWidget {
 class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
   bool _busy = false;
 
+  /// Splits "1) first. 2) second." into steps without regex backtracking.
+  static List<String> _steps(String text) {
+    final out = <String>[];
+    final buf = StringBuffer();
+    for (var i = 0; i < text.length; i++) {
+      final ch = text.codeUnitAt(i);
+      final isStep = ch >= 48 && ch <= 57 && i + 1 < text.length && text[i + 1] == ')' && (i == 0 || text[i - 1] == ' ' || text[i - 1] == '\n');
+      if (isStep) {
+        if (buf.toString().trim().isNotEmpty) out.add(buf.toString().trim());
+        buf.clear();
+        i++;
+      } else {
+        buf.write(text[i]);
+      }
+    }
+    if (buf.toString().trim().isNotEmpty) out.add(buf.toString().trim());
+    return out;
+  }
+
   Future<void> _complete(Activity a) async {
     final noteCtrl = TextEditingController();
     int rating = 0;
@@ -114,7 +133,7 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
     final color = hexColor(cat?.color ?? '#8E3B5A');
     final fav = content.isFavActivity(a.id);
     final times = content.completedCount(a.id);
-    final steps = a.instr(lang).split(RegExp(r'\s*\d\)\s*')).where((s) => s.trim().isNotEmpty).toList();
+    final steps = _steps(a.instr(lang));
 
     return Scaffold(
       body: CustomScrollView(slivers: [
